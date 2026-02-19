@@ -25,6 +25,21 @@ const range = shallowRef<Range>({
   end: new Date(),
 });
 const period = ref<Period>('daily');
+
+const author = {
+  name: 'Benjamin Canac',
+  src: 'https://github.com/benjamincanac.png',
+  alt: 'Benjamin Canac',
+};
+
+const toast = useToast();
+
+function onShare() {
+  if (import.meta.client) {
+    navigator.clipboard.writeText(window.location.href);
+    toast.add({ title: 'Link copied!', description: window.location.href, color: 'success' });
+  }
+}
 </script>
 
 <template>
@@ -36,12 +51,49 @@ const period = ref<Period>('daily');
         style="border-radius: 20px; overflow: hidden"
       ></iframe>
     </div>
-    <UDashboardNavbar title="Home" :ui="{ right: 'gap-3' }">
+    <UDashboardNavbar :ui="{ right: 'gap-3' }" class="border-0">
       <template #leading>
         <UDashboardSidebarCollapse />
+        <UTooltip :text="author.name">
+          <UAvatar v-bind="author" size="sm" />
+        </UTooltip>
+        <UButton
+          icon="i-lucide-bookmark"
+          size="md"
+          color="neutral"
+          variant="ghost"
+          class="rounded-full"
+          @click="onShare"
+        />
+
+        <UButton
+          icon="i-lucide-share"
+          size="md"
+          color="neutral"
+          variant="ghost"
+          class="rounded-full"
+          @click="onShare"
+        />
       </template>
 
       <template #right>
+        <UButton
+          icon="i-lucide-message-circle-more"
+          size="md"
+          color="neutral"
+          variant="ghost"
+          class="rounded-full"
+          @click="onShare"
+        />
+        <UButton
+          icon="i-lucide-heart"
+          size="md"
+          color="neutral"
+          variant="ghost"
+          class="rounded-full"
+          @click="onShare"
+        />
+
         <UButton icon="i-lucide-arrow-up" size="md" class="rounded-full" />
         <UButton icon="i-lucide-arrow-down" size="md" class="rounded-full" />
       </template>

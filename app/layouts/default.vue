@@ -16,15 +16,6 @@ const links = [
         open.value = false;
       },
     },
-
-    {
-      label: 'Customers',
-      icon: 'i-lucide-users',
-      to: '/customers',
-      onSelect: () => {
-        open.value = false;
-      },
-    },
   ],
   [
     {
@@ -97,11 +88,19 @@ onMounted(async () => {
       :ui="{ footer: 'lg:border-t lg:border-default' }"
     >
       <template #header="{ collapsed }">
+        <img src="/logo.png" class="w-8" />
         <h1 class="text-lg font-bold" v-if="!collapsed">PolyPress</h1>
       </template>
 
       <template #default="{ collapsed }">
-        <UDashboardSearchButton :collapsed="collapsed" class="bg-transparent ring-default" />
+        <UDashboardSearchButton
+          :collapsed="collapsed"
+          :kbds="[]"
+          variant="subtle"
+          class="bg-transparent ring-default"
+        />
+
+        <PostModal :collapsed="collapsed" />
 
         <UNavigationMenu :collapsed="collapsed" :items="links[0]" orientation="vertical" tooltip popover />
 
@@ -113,7 +112,6 @@ onMounted(async () => {
 
     <UDashboardSearch :groups="groups" />
 
-    <NotificationsSlideover />
     <slot />
   </UDashboardGroup>
 </template>
